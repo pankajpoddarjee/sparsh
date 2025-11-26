@@ -1,0 +1,208 @@
+{
+  "JavaScript": [
+    {
+      "question": "What is the output of: console.log(typeof typeof 1)?",
+      "options": ["number", "string", "undefined", "object"],
+      "correctAnswer": "string"
+    },
+    {
+      "question": "Which keyword declares a block-scoped variable?",
+      "options": ["var", "let", "const", "both let & const"],
+      "correctAnswer": "both let & const"
+    },
+    {
+      "question": "What is the default value of uninitialized variables in JavaScript?",
+      "options": ["null", "undefined", "0", "false"],
+      "correctAnswer": "undefined"
+    },
+    {
+      "question": "Which method is used to convert JSON into a JavaScript object?",
+      "options": ["JSON.convert", "JSON.parse", "JSON.stringify", "JSON.toObject"],
+      "correctAnswer": "JSON.parse"
+    },
+    {
+      "question": "Which operator is used to check both value and type?",
+      "options": ["==", "===", "!=", "=<"],
+      "correctAnswer": "==="
+    },
+    {
+      "question": "Which of the following is NOT a JavaScript data type?",
+      "options": ["string", "boolean", "float", "object"],
+      "correctAnswer": "float"
+    },
+    {
+      "question": "What does DOM stand for?",
+      "options": ["Document Object Model", "Data Object Method", "Document Oriented Model", "Data Oriented Method"],
+      "correctAnswer": "Document Object Model"
+    },
+    {
+      "question": "What is the output of: console.log(1 + '2')?",
+      "options": ["3", "12", "NaN", "undefined"],
+      "correctAnswer": "12"
+    },
+    {
+      "question": "Which method adds an element at the end of an array?",
+      "options": ["push()", "pop()", "shift()", "unshift()"],
+      "correctAnswer": "push()"
+    },
+    {
+      "question": "Which keyword is used to define a constant?",
+      "options": ["var", "let", "constant", "const"],
+      "correctAnswer": "const"
+    }
+  ],
+
+  "PHP": [
+    {
+      "question": "Which symbol is used to declare a variable in PHP?",
+      "options": ["$", "#", "@", "&"],
+      "correctAnswer": "$"
+    },
+    {
+      "question": "Which function is used to print in PHP?",
+      "options": ["echo", "print", "printf", "All of these"],
+      "correctAnswer": "All of these"
+    },
+    {
+      "question": "Which of the following is used to concatenate strings in PHP?",
+      "options": ["+", "&", ".", "concat"],
+      "correctAnswer": "."
+    },
+    {
+      "question": "Which function is used to decode a JSON string in PHP?",
+      "options": ["json_decode()", "json_parse()", "decode_json()", "parse_json()"],
+      "correctAnswer": "json_decode()"
+    },
+    {
+      "question": "Which function is used to check if a variable is an array in PHP?",
+      "options": ["is_array()", "array_check()", "check_array()", "isArray()"],
+      "correctAnswer": "is_array()"
+    },
+    {
+      "question": "Which function is used to get the length of a string in PHP?",
+      "options": ["strlen()", "length()", "strcount()", "count()"],
+      "correctAnswer": "strlen()"
+    },
+    {
+      "question": "What is the correct way to create an array in PHP?",
+      "options": ["array()", "new array()", "create array", "makeArray()"],
+      "correctAnswer": "array()"
+    },
+    {
+      "question": "Which operator is used for strict comparison?",
+      "options": ["==", "===", "!=", "<>"],
+      "correctAnswer": "==="
+    },
+    {
+      "question": "What will echo 5 % 2 output?",
+      "options": ["2", "1", "0", "undefined"],
+      "correctAnswer": "1"
+    }
+  ],
+
+  "Java": [
+    {
+      "question": "What is the default value of an int variable in Java?",
+      "options": ["0", "null", "undefined", "1"],
+      "correctAnswer": "0"
+    },
+    {
+      "question": "Which keyword is used to inherit a class in Java?",
+      "options": ["implements", "extends", "inherits", "super"],
+      "correctAnswer": "extends"
+    },
+    {
+      "question": "Which method is the entry point of a Java application?",
+      "options": ["start()", "main()", "run()", "execute()"],
+      "correctAnswer": "main()"
+    },
+    {
+      "question": "Which of the following is NOT a primitive data type in Java?",
+      "options": ["int", "boolean", "String", "double"],
+      "correctAnswer": "String"
+    },
+    {
+      "question": "What is the size of an int in Java?",
+      "options": ["16 bits", "32 bits", "64 bits", "Depends on the system"],
+      "correctAnswer": "32 bits"
+    },
+    {
+      "question": "Which keyword is used to create an object in Java?",
+      "options": ["create", "new", "object", "allocate"],
+      "correctAnswer": "new"
+    },
+    {
+      "question": "What does JVM stand for?",
+      "options": ["Java Virtual Machine", "Java Variable Method", "Java Verified Module", "Java Visual Manager"],
+      "correctAnswer": "Java Virtual Machine"
+    },
+    {
+      "question": "Which collection class implements a dynamic array?",
+      "options": ["Vector", "ArrayList", "LinkedList", "HashSet"],
+      "correctAnswer": "ArrayList"
+    },
+    {
+      "question": "Which keyword is used to prevent method overriding?",
+      "options": ["static", "final", "private", "sealed"],
+      "correctAnswer": "final"
+    },
+    {
+      "question": "What is the superclass of all classes in Java?",
+      "options": ["Object", "Class", "Root", "Super"],
+      "correctAnswer": "Object"
+    }
+  ],
+
+  "Python": [
+    {
+      "question": "Which of the following is used to define a function in Python?",
+      "options": ["function", "def", "define", "func"],
+      "correctAnswer": "def"
+    },
+    {
+      "question": "What is the output of: print(3 // 2)?",
+      "options": ["1.5", "1", "2", "Error"],
+      "correctAnswer": "1"
+    },
+    {
+      "question": "Which data type is mutable in Python?",
+      "options": ["tuple", "string", "list", "int"],
+      "correctAnswer": "list"
+    },
+    {
+      "question": "What does PEP stand for in Python?",
+      "options": ["Python Enhancement Proposal", "Python Execution Process", "Program Enhancement Protocol", "Python Error Prevention"],
+      "correctAnswer": "Python Enhancement Proposal"
+    },
+    {
+      "question": "Which method is used to add an element to a list?",
+      "options": ["add()", "append()", "insert()", "push()"],
+      "correctAnswer": "append()"
+    },
+    {
+      "question": "What is the result of: 'hello'[1:4]?",
+      "options": ["hell", "ello", "ell", "hel"],
+      "correctAnswer": "ell"
+    },
+    {
+      "question": "Which keyword is used for exception handling in Python?",
+      "options": ["try", "catch", "throw", "exception"],
+      "correctAnswer": "try"
+    },
+    {
+      "question": "What will be the output of: print(2 ** 3)?",
+      "options": ["6", "8", "9", "5"],
+      "correctAnswer": "8"
+    },
+    {
+      "question": "Which of the following creates a tuple?",
+      "options": ["[1, 2, 3]", "(1, 2, 3)", "{1, 2, 3}", "<1, 2, 3>"],
+      "correctAnswer": "(1, 2, 3)"
+    },
+    {
+      "question": "What is used to get the length of a list in Python?",
+      "options": ["length()", "size()", "len()", "count()"],
+      "correctAnswer": "len()"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Work Calendar</title>
+</head>
+<body class="bg-gray-100 p-4 md:p-6">
+
+<!-- Main Container -->
+<div class="flex justify-center">
+  <div class="bg-white w-full max-w-6xl rounded-lg shadow-md overflow-hidden">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center border-b p-4">
+      <h1 class="text-xl font-semibold">Add Work Calendar</h1>
+      <button class="text-gray-500 hover:text-black text-xl">✕</button>
+    </div>
+
+    <!-- Body -->
+    <div class="p-6">
+
+      <!-- Half Working Day Toggle -->
+      <div class="mb-6">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="halfModeToggle" type="checkbox" class="h-4 w-4">
+          <span class="text-sm font-medium">Half working day & half weekend</span>
+        </label>
+      </div>
+
+      <!-- Table Container -->
+      <div class="bg-gray-50 border rounded-lg p-4 overflow-x-auto">
+        <table class="w-full border-separate border-spacing-1">
+          
+          <!-- Table Header -->
+          <thead>
+            <tr>
+              <th class="text-left px-4 py-2 w-32 font-medium text-gray-700">Day</th>
+              <th class="px-3 py-2 font-medium text-gray-700">All</th>
+              <th class="px-3 py-2 font-medium text-gray-700">1st</th>
+              <th class="px-3 py-2 font-medium text-gray-700">2nd</th>
+              <th class="px-3 py-2 font-medium text-gray-700">3rd</th>
+              <th class="px-3 py-2 font-medium text-gray-700">4th</th>
+              <th class="px-3 py-2 font-medium text-gray-700">5th</th>
+            </tr>
+          </thead>
+
+          <!-- Table Body -->
+          <tbody id="calendar-table">
+            <!-- Rows will be injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Year Definition Section -->
+      <div class="mt-6">
+        <p class="text-sm font-medium text-gray-700 mb-2">Calendar year definition</p>
+        <div class="flex flex-wrap gap-4">
+          <div class="flex items-center gap-2">
+            <div class="w-4 h-4 bg-green-100 border border-green-500 rounded"></div>
+            <span class="text-sm">Working Day</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-4 h-4 bg-red-100 border border-red-500 rounded"></div>
+            <span class="text-sm">Weekend</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-4 h-4 bg-yellow-100 border border-yellow-500 rounded"></div>
+            <span class="text-sm">Half Day</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="flex justify-end gap-3 border-t p-4">
+      <button class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Save</button>
+      <button class="bg-gray-100 px-6 py-2 rounded hover:bg-gray-200 transition">Cancel</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Day list
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+// Function to create table rows
+function createTableRows() {
+  let html = "";
+  const isHalfMode = document.getElementById('halfModeToggle').checked;
+  
+  days.forEach((day, index) => {
+    html += `
+      <tr>
+        <td class="bg-white px-4 py-3 rounded text-gray-700 font-medium border">${day}</td>
+
+        <!-- ALL column -->
+        <td class="bg-white p-2 border rounded text-center">
+          <input type="checkbox" class="all-check h-4 w-4" data-row="${index}">
+        </td>
+
+        <!-- Week columns -->
+        ${[1,2,3,4,5].map(week => `
+          <td class="bg-white p-2 border rounded text-center">
+            <div class="flex flex-col items-center gap-2">
+              <input type="checkbox" class="week-check h-4 w-4" data-row="${index}" data-week="${week}">
+              ${isHalfMode ? `
+                <select class="work-type border rounded px-2 py-1 text-sm w-full" data-row="${index}" data-week="${week}">
+                  <option value="full">Full Day</option>
+                  <option value="1st">1st Half</option>
+                  <option value="2nd">2nd Half</option>
+                </select>
+              ` : ''}
+            </div>
+          </td>`).join("")}
+      </tr>
+    `;
+  });
+
+  document.querySelector("#calendar-table").innerHTML = html;
+  attachEventListeners();
+}
+
+// Function to attach event listeners
+function attachEventListeners() {
+  // When ALL is clicked → check all 1–5 week checkboxes
+  document.querySelectorAll(".all-check").forEach(all => {
+    all.addEventListener("change", function () {
+      const row = this.dataset.row;
+      document.querySelectorAll(`.week-check[data-row="${row}"]`)
+        .forEach(w => w.checked = this.checked);
+    });
+  });
+
+  // If any weekly checkbox unchecks → uncheck ALL
+  document.querySelectorAll(".week-check").forEach(w => {
+    w.addEventListener("change", function () {
+      const row = this.dataset.row;
+      const weekBoxes = [...document.querySelectorAll(`.week-check[data-row="${row}"]`)];
+      const allChecked = weekBoxes.every(x => x.checked);
+      document.querySelector(`.all-check[data-row="${row}"]`).checked = allChecked;
+    });
+  });
+}
+
+// Toggle half mode functionality
+document.getElementById('halfModeToggle').addEventListener('change', function() {
+  createTableRows();
+});
+
+// Initialize the table on page load
+document.addEventListener('DOMContentLoaded', function() {
+  createTableRows();
+});
+</script>
+
+</body>
+</html>
